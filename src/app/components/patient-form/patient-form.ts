@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-patient-form',
+  standalone: true,
   imports: [],
   templateUrl: './patient-form.html',
-  styleUrl: './patient-form.css',
+  styleUrls: ['./patient-form.css']
 })
 export class PatientForm {}
