@@ -1,0 +1,93 @@
+<h2>{{ isEditMode ? 'Update Patient' : 'Add Patient' }}</h2>
+
+<form [formGroup]="patientForm" (ngSubmit)="savePatient()">
+
+  <!-- Name -->
+  <label>Name</label>
+  <input type="text" formControlName="name">
+
+  <div *ngIf="patientForm.get('name')?.touched && patientForm.get('name')?.invalid">
+    <small style="color:red;">Name is required.</small>
+  </div>
+
+  <br><br>
+
+  <!-- Age -->
+  <label>Age</label>
+  <input type="number" formControlName="age">
+
+  <div *ngIf="patientForm.get('age')?.touched && patientForm.get('age')?.errors">
+
+    <small
+      style="color:red;"
+      *ngIf="patientForm.get('age')?.errors?.['required']">
+      Age is required.
+    </small>
+
+    <small
+      style="color:red;"
+      *ngIf="patientForm.get('age')?.errors?.['min']">
+      Age must be greater than 0.
+    </small>
+
+  </div>
+
+  <br><br>
+
+  <!-- Gender -->
+  <label>Gender</label>
+  <select formControlName="gender">
+    <option value="">Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+  </select>
+
+  <div *ngIf="patientForm.get('gender')?.touched && patientForm.get('gender')?.invalid">
+    <small style="color:red;">Gender is required.</small>
+  </div>
+
+  <br><br>
+
+  <!-- Contact -->
+  <label>Contact</label>
+  <input type="text" formControlName="contact">
+
+  <div *ngIf="patientForm.get('contact')?.touched && patientForm.get('contact')?.errors">
+
+    <small
+      style="color:red;"
+      *ngIf="patientForm.get('contact')?.errors?.['required']">
+      Contact is required.
+    </small>
+
+    <small
+      style="color:red;"
+      *ngIf="patientForm.get('contact')?.errors?.['minlength']">
+      Contact must be exactly 11 digits.
+    </small>
+
+    <small
+      style="color:red;"
+      *ngIf="patientForm.get('contact')?.errors?.['maxlength']">
+      Contact must be exactly 11 digits.
+    </small>
+
+  </div>
+
+  <br><br>
+
+  <!-- Doctor ID -->
+  <label>Doctor ID</label>
+  <input type="number" formControlName="doctorId">
+
+  <div *ngIf="patientForm.get('doctorId')?.touched && patientForm.get('doctorId')?.invalid">
+    <small style="color:red;">Doctor ID is required.</small>
+  </div>
+
+  <br><br>
+
+  <button type="submit" [disabled]="patientForm.invalid">
+    {{ isEditMode ? 'Update Patient' : 'Save Patient' }}
+  </button>
+
+</form>
