@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Patient, PatientService } from '../../services/patient';
 
@@ -18,34 +19,30 @@ export class PatientList implements OnInit, OnDestroy {
 
   constructor(
     private patientService: PatientService,
-    private cd: ChangeDetectorRef
-  ) {
-    console.log('Constructor called');
-  }
+    private cd: ChangeDetectorRef,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
+    this.loadPatients();
+  }
 
-    console.log('ngOnInit called');
+  loadPatients(): void {
 
     this.patientSubscription = this.patientService.getPatients()
       .subscribe({
 
         next: (data) => {
 
-          console.log('API Response:', data);
-
           this.patients = data ?? [];
 
-          console.log('Patients Length:', this.patients.length);
-
-          // Force UI refresh
           this.cd.detectChanges();
 
         },
 
         error: (err) => {
 
-          console.error('API Error:', err);
+          console.error(err);
 
         }
 
@@ -53,12 +50,46 @@ export class PatientList implements OnInit, OnDestroy {
 
   }
 
+  editPatient(id: number): void {
+
+    this.router.navigate(['/manage', id]);
+
+  }
+
+  deletePatient(id: number): void {
+
+    const confirmDelete = confirm('Are you sure you want to delete this patient?');
+
+    if (!confirmDelete) {
+      return;
+    }
+
+    this.patientService.deletePatient(id)
+      .subscribe({
+
+        next: () => {
+
+          alert('Patient deleted successfully.');
+
+          // Refresh patient list
+          this.loadPatients();
+
+        },
+
+        error: (err) => {
+
+          console.error(err);
+
+          alert('Failed to delete patient.');
+
+        }
+
+      });
+
+  }
 
   ngOnDestroy(): void {
 
-    console.log('PatientList Destroyed');
-
-    // unsubscribe when component destroyed
     this.patientSubscription?.unsubscribe();
 
   }

@@ -3,6 +3,7 @@
 <p>Total Patients: {{ patients.length }}</p>
 
 <table border="1">
+
   <thead>
     <tr>
       <th>ID</th>
@@ -10,18 +11,44 @@
       <th>Age</th>
       <th>Gender</th>
       <th>Contact</th>
+      <th>Actions</th>
     </tr>
   </thead>
 
   <tbody>
+
     @for (patient of patients; track patient.patientId) {
+
       <tr>
+
         <td>{{ patient.patientId }}</td>
         <td>{{ patient.name }}</td>
         <td>{{ patient.age }}</td>
         <td>{{ patient.gender }}</td>
         <td>{{ patient.contact }}</td>
+
+        <td>
+
+          <button
+            type="button"
+            (click)="editPatient(patient.patientId!)">
+            Edit
+          </button>
+
+          &nbsp;
+
+          <button
+            type="button"
+            (click)="deletePatient(patient.patientId!)">
+            Delete
+          </button>
+
+        </td>
+
       </tr>
+
     }
+
   </tbody>
+
 </table>
